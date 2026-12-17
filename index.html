@@ -728,6 +728,8 @@
       display: none !important;
     }
   </style>
+  <meta name="google-site-verification" content="s9YmX2Vy4rgCMfScxXVIyvW3KGteXyyDEbhUd3138pU" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4L6 8.5v7c0 6.2 4.3 11.4 10 12.5 5.7-1.1 10-6.3 10-12.5v-7L16 4z' fill='%231D4ED8'/%3E%3Cpath d='M12 16l3 3 5-6' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
   <!-- Sticky Top Navigation -->
@@ -1216,31 +1218,54 @@
           name: 'OJTEngine',
           displayName: 'OJT-Engine — Modular Luau Script Hub & 3D Build Importer',
           html_url: 'https://github.com/andrewlorz/OJTEngine',
-          description: 'Modular Luau utility suite and script hub refactored around the SimpleLib GUI framework for cleaner UI state management and extensibility. Integrates a 3D build converter translating Blender models and Build A Boat For Treasure structures into Plane Crazy builds.',
+          description: 'Modular Luau script hub and utility suite for Roblox with a SimpleLib-powered tree interface, built alongside OJT-Ware as a separate project.',
           highlights: [
-            'SimpleLib GUI framework with modular multi-game utility scripts',
-            '3D build importer supporting Blender & Build A Boat For Treasure to Plane Crazy'
+            'SimpleLib GUI integration separating core UI handling from per-game modules (planecrazy.lua, wls.lua)',
+            'Cross-platform Auto Builder converting Blender 3D models & BABFT builds into Plane Crazy constructions'
           ],
           language: 'Lua',
           stargazers_count: 1,
-          updated_at: '2026-12-15T21:18:00Z',
+          updated_at: '2026-12-17T12:26:01Z',
           homepage: ''
         },
         OJTWare: {
           name: 'OJTWare',
           displayName: 'OJT-Ware — Open-Source Roblox Lua GUI & RemoteEvent Testing Suite',
           html_url: 'https://github.com/andrewlorz/OJTWare',
-          description: 'Open-source, 100% Lua-based debugging and security testing suite for Roblox environments, built and versioned on Linux (almost no AI used in development). Integrates inspection utilities like Cobalt and Dex alongside a customizable RemoteEvent Testing Module.',
+          description: 'Open-source, 100% Lua-based debugging and security testing suite for Roblox environments, built and versioned on Linux (almost no AI used in development).',
           highlights: [
-            'Version 1.4 · MIT Licensed · Built in VS Code on Linux & Roblox Studio',
-            'Integrates Cobalt, Dex, and customizable RemoteEvent testing toggles'
+            'Integrates inspection utilities like Cobalt and Dex with a customizable RemoteEvent Testing Module',
+            'Previewable in the standalone Roblox Test Environment · MIT Licensed'
           ],
           language: 'Lua',
           stargazers_count: 2,
-          updated_at: '2026-12-15T21:19:00Z',
+          updated_at: '2026-12-17T12:26:23Z',
           homepage: ''
         }
       };
+
+      const FALLBACK_OTHER_REPOS = [
+        {
+          name: 'andrewlorz.github.io',
+          html_url: 'https://github.com/andrewlorz/andrewlorz.github.io',
+          description: 'For my website — MIT-licensed static personal portfolio hosted on GitHub Pages.',
+          language: 'HTML',
+          stargazers_count: 0,
+          updated_at: '2026-12-17T01:04:44Z',
+          homepage: 'https://andrewlorz.github.io',
+          fork: false
+        },
+        {
+          name: 'andrewlorz',
+          html_url: 'https://github.com/andrewlorz/andrewlorz',
+          description: 'About Me for my profile — GitHub profile README detailing certifications, Linux VAPT workflow, and projects.',
+          language: 'Markdown',
+          stargazers_count: 0,
+          updated_at: '2026-12-16T00:33:46Z',
+          homepage: '',
+          fork: false
+        }
+      ];
 
       const LANG_COLORS = {
         Lua: '#1d4ed8',
@@ -1249,7 +1274,8 @@
         JavaScript: '#ca8a04',
         HTML: '#dc2626',
         CSS: '#4f46e5',
-        Shell: '#15803d'
+        Shell: '#15803d',
+        Markdown: '#475569'
       };
 
       function escapeHtml(str) {
@@ -1281,14 +1307,16 @@
           repo.description ||
           'Public repository on GitHub.'
         );
-        const lang = repo.language || (fallbackMeta && fallbackMeta.language) || 'Code';
+        const lang = repo.language || (fallbackMeta && fallbackMeta.language) || (repo.name === 'andrewlorz' ? 'Markdown' : 'Code');
         const langColor = LANG_COLORS[lang] || '#1d4ed8';
         const stars = typeof repo.stargazers_count === 'number'
           ? repo.stargazers_count
           : (fallbackMeta ? fallbackMeta.stargazers_count : 0);
-        const updated = formatDate(repo.updated_at || (fallbackMeta && fallbackMeta.updated_at));
+        const updated = formatDate(repo.pushed_at || repo.updated_at || (fallbackMeta && fallbackMeta.updated_at));
         const repoUrl = escapeHtml(repo.html_url);
-        const homepageUrl = repo.homepage && repo.homepage.trim() ? escapeHtml(repo.homepage.trim()) : '';
+        const homepageUrl = repo.homepage && repo.homepage.trim()
+          ? escapeHtml(repo.homepage.trim())
+          : (repo.has_pages && repo.name === 'andrewlorz.github.io' ? 'https://andrewlorz.github.io' : '');
 
         let highlightsHtml = '';
         if (isFeatured && fallbackMeta && Array.isArray(fallbackMeta.highlights)) {
@@ -1300,7 +1328,7 @@
         }
 
         const homepageLinkHtml = homepageUrl
-          ? '<a class="text-link" href="' + homepageUrl + '" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>'
+          ? '<a class="text-link" href="' + homepageUrl + '" target="_blank" rel="noopener noreferrer">Live Site ↗</a>'
           : '';
 
         return (
@@ -1336,7 +1364,11 @@
           buildRepoCard(PINNED_PROFILES.OJTEngine, true, PINNED_PROFILES.OJTEngine),
           buildRepoCard(PINNED_PROFILES.OJTWare, true, PINNED_PROFILES.OJTWare)
         ].join('');
-        otherWrapper.classList.add('hidden');
+
+        otherWrapper.classList.remove('hidden');
+        otherContainer.innerHTML = FALLBACK_OTHER_REPOS.map(function (repo) {
+          return buildRepoCard(repo, false, null);
+        }).join('');
       }
 
       renderFallbackProjects();
@@ -1369,16 +1401,7 @@
             const fallbackMeta = PINNED_PROFILES[fallbackKey];
             const liveRepo = repoByLowerName[key];
             if (liveRepo) {
-              return buildRepoCard(liveRepo, true, {
-                displayName: fallbackMeta.displayName,
-                description: liveRepo.description
-                  ? liveRepo.description + ' — ' + fallbackMeta.description
-                  : fallbackMeta.description,
-                highlights: fallbackMeta.highlights,
-                language: fallbackMeta.language,
-                stargazers_count: fallbackMeta.stargazers_count,
-                updated_at: fallbackMeta.updated_at
-              });
+              return buildRepoCard(liveRepo, true, fallbackMeta);
             }
             return buildRepoCard(fallbackMeta, true, fallbackMeta);
           }).join('');
@@ -1393,7 +1416,9 @@
               return !isPinned && isRelevant;
             })
             .sort(function (a, b) {
-              return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
+              const timeA = new Date(a.pushed_at || a.updated_at).getTime();
+              const timeB = new Date(b.pushed_at || b.updated_at).getTime();
+              return timeB - timeA;
             });
 
           if (otherRepos.length > 0) {
